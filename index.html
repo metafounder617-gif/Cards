@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cards</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scene">
+  <div class="stars" id="st"></div>
+
+  <div class="card-wrap">
+    <div class="card-layer cl-4"></div>
+    <div class="card-layer cl-3"></div>
+    <div class="card-layer cl-2"></div>
+    <div class="card-layer cl-1"></div>
+  </div>
+
+  <div class="fan-wrap">
+    <div class="fan-card fan-card-1"></div>
+    <div class="fan-card fan-card-2"></div>
+    <div class="fan-card fan-card-3"></div>
+    <div class="fan-card fan-card-4"></div>
+  </div>
+
+  <div class="stack-wrap">
+    <div class="sq sq-4"></div>
+    <div class="sq sq-3"></div>
+    <div class="sq sq-2"></div>
+    <div class="sq sq-1"></div>
+  </div>
+</div>
+
+<script>
+  const c = document.getElementById('st');
+  for (let i = 0; i < 45; i++) {
+    const el = document.createElement('div');
+    el.className = 'star';
+    const sz = Math.random() * 3 + 1.5;
+    const o1 = (0.15 + Math.random() * 0.3).toFixed(2);
+    const o2 = (0.5 + Math.random() * 0.5).toFixed(2);
+    const d = (2 + Math.random() * 3).toFixed(1) + 's';
+    el.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--o1:${o1};--o2:${o2};--d:${d};animation-delay:${(Math.random()*3).toFixed(1)}s`;
+    c.appendChild(el);
+  }
+</script>
+
+</body>
+</html>
